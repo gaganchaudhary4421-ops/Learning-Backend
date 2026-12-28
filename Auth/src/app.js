@@ -3,6 +3,6 @@ const authRoutes = require("./routes/auth.route.js");
 
 const app = express();
 
-app.use("/api/auth/routes", authRoutes);
+app.use("/api/auth/register", authRoutes);
 
 module.exports = app;
