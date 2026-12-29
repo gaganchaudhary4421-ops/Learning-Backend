@@ -6,11 +6,11 @@ async function registerUser(req, res) {
     const { userName, email, password } = req.body;
 
     const isUserAlreadyExist = await userModel.findOne({ email });
-    
-    if(isUserAlreadyexist){
-      return res.status(409).json{
-        message: "User Already Exist";
-      }
+
+    if (isUserAlreadyexist) {
+      return res.status(409).json({
+        message: "User Already Exist",
+      });
     }
 
     // Create user
