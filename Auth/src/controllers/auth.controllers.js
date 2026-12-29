@@ -12,18 +12,16 @@ async function registerUser(req, res) {
       password,
     });
 
-    // Generate JWT token
     const token = jwt.sign(
       {
         id: user._id,
       },
       process.env.JWT_SECRET,
     );
-
+    res.cookie("token", token, {});
     res.status(201).json({
       message: "User registered successfully",
       user,
-      token,
     });
   } catch (error) {
     res.status(500).json({
