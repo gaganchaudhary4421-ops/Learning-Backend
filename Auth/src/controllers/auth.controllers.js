@@ -4,7 +4,9 @@ const jwt = require("jsonwebtoken");
 async function registerUser(req, res) {
   try {
     const { userName, email, password } = req.body;
-    cosnt isUserAlreadyExist = await userModel.findOne({ email });
+
+    const isUserAlreadyExist = await userModel.findOne({ email });
+    
     if(isUserAlreadyexist){
       return res.status(409).json{
         message: "User Already Exist";
