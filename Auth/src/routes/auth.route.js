@@ -3,5 +3,5 @@ const authController = require("../controllers/auth.controllers.js");
 const router = express.Router();
 
 router.post("/register", authController.registerUser);
-router.get();
+router.get("/test", (req, res) => {});
 module.exports = router;
