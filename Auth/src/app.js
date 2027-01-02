@@ -1,5 +1,6 @@
 const express = require("express");
 const authRoutes = require("./routes/auth.route.js");
+const postRoutes = require("./routes/post.route.js");
 const cookieParser = require("cookie-parser");
 const app = express();
 
