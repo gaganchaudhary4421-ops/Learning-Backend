@@ -7,12 +7,14 @@ router.post("/create", (req, res) => {
   if (!token) {
     res.status(401).send("Unauthorized");
   }
-  jwt.verify(token, process.env.JWT_SECRET, (err, decoded) => {
-    if (err) {
-      res.status(401).send("Unauthorized");
-    }
-    req.userId = decoded.id;
-  });
+  try{
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const user = await userModel.findOne({ 
+    _id: decoded.id 
+    });
+    console.log(user);
+    
+  }
   console.log(req.body);
   console.log(req.cookies);
   res.send("Post created successfully");
