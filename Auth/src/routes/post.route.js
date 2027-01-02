@@ -15,8 +15,9 @@ router.post("/create", (req, res) => {
     console.log(user);
     
   }
-  console.log(req.body);
-  console.log(req.cookies);
-  res.send("Post created successfully");
+  catch(err){
+    return res.status(401).json({
+    "message": "Unauthorized"});
+  }
 });
 module.exports = router;
