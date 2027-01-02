@@ -3,7 +3,7 @@ const router = express.Router();
 router.post("/create", (req, res) => {
   const token = req.cookies.token;
   if (!token) {
-    res.status(401).send("Unauthorized: No token provided");
+    res.status(401).send("Unauthorized");
   }
   console.log(req.body);
   console.log(req.cookies);
